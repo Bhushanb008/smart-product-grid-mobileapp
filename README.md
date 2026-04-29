@@ -39,9 +39,9 @@ Multiple rapid updates are managed using a `requestIdRef` counter.
 
 ## 📦 How to Run
 
-1. Clone the repository.
-2. Run `npm install` or `yarn install`.
-3. Run `npx react-native run-android` or `npx react-native run-ios`.
+1. Clone the repository `https://github.com/Bhushanb008/smart-product-grid-mobileapp`.
+2. Run `npm install`
+3. Run `npx react-native run-ios`.
 
 ## 📝 Deliverables Covered
 - [x] Working Application
