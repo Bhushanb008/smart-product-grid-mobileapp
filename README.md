@@ -1,97 +1,49 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Smart Product Grid Application
 
-# Getting Started
+A highly optimized React Native application that manages products using the FakeStore API. This project demonstrates advanced state management, conflict resolution, and performance optimization techniques required for production-grade mobile apps.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 🚀 Core Features
 
-## Step 1: Start Metro
+- **Product Grid:** Responsive layout displaying product titles, prices, categories, and real-time ratings.
+- **Search & Filter:** Debounced search by title and horizontal scrollable category filters.
+- **Advanced Sorting:** Multi-criteria sorting by Price (Low/High) and Rating.
+- **Optimistic UI Updates:** Category changes reflect instantly with a simulated API delay and automatic rollback on failure.
+- **Undo/Redo System:** A scalable patch-based history system to revert or re-apply manual changes.
+- **Live Background Updates:** Simulated real-time price fluctuations handled with a robust conflict resolution mechanism.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 🛠 Tech Stack & Decisions
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **Framework:** React Native (Functional Components + Hooks)
+- **Networking:** Axios for API requests with simulated network failure logic.
+- **Performance:** - `React.memo` & `useCallback` to prevent unnecessary re-renders in large lists.
+  - Optimized `FlatList` with `windowSize` and `initialNumToRender` props.
+- **State Architecture:** Local state with `useRef` for history tracking to avoid heavy re-renders during undo/redo operations.
 
-```sh
-# Using npm
-npm start
+## 🧠 Approach & Key Solutions
 
-# OR using Yarn
-yarn start
-```
+### 1. Conflict Resolution (Manual vs. Incoming Updates)
+To handle the requirement of "Conflicts between manual changes and incoming updates," I implemented an `isUserInteracting` flag using `useRef`. 
+- **Mechanism:** When a user opens the edit modal, the background price update interval is paused. It resumes only after the user closes the modal, ensuring manual edits are never overwritten by silent background mutations.
 
-## Step 2: Build and run your app
+### 2. Race Condition Handling
+Multiple rapid updates are managed using a `requestIdRef` counter.
+- **Mechanism:** Each update request is assigned a unique ID. If an API response arrives but its ID doesn't match the latest `requestId`, it is ignored. This ensures the UI always stays consistent with the user's latest intent.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### 3. Performance Optimization
+- **Immutable State:** Used shallow copying `[...products]` before sorting to prevent direct mutation of the React state.
+- **Memoization:** The `ProductCard` is wrapped in `React.memo` with a custom comparison function. It only re-renders if the specific product's price, category, or loading state changes, keeping the `FlatList` buttery smooth even during live updates.
 
-### Android
+### 4. Edge Case Handling
+- **Null Safety:** Strict checks for `selectedProduct` and `id` existence before any update operation to prevent app crashes.
+- **API Failure Rollback:** If the simulated API call fails, the app performs an "Optimistic Rollback," reverting the specific item to its previous state and alerting the user.
 
-```sh
-# Using npm
-npm run android
+## 📦 How to Run
 
-# OR using Yarn
-yarn android
-```
+1. Clone the repository.
+2. Run `npm install` or `yarn install`.
+3. Run `npx react-native run-android` or `npx react-native run-ios`.
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## 📝 Deliverables Covered
+- [x] Working Application
+- [x] Code Repository (Clean & Modular)
+- [x] README explaining decisions and edge cases
